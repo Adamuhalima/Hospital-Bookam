@@ -1,0 +1,96 @@
+/* Updated Navbar styles for skyblue/white theme + admin compatibility */
+.navbar {
+  background: linear-gradient(135deg, #87CEEB 0%, #5dade2 100%);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1001;
+  box-shadow: var(--shadow-lg);
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.navbar-logo {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-logo:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+  transition: all 0.3s ease;
+}
+
+.navbar-menu {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+.navbar-item {
+  margin: 0;
+}
+
+.navbar-link {
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.navbar-link:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.logout-btn {
+  background: rgba(239,68,68,0.8) !important;
+  border-color: rgba(255,255,255,0.3) !important;
+}
+
+.logout-btn:hover {
+  background: rgba(220,38,38,0.9) !important;
+}
+
+/* Hide navbar on admin pages if needed, but keep for logout */
+@media (min-width: 1200px) {
+  .admin-main .navbar {
+    margin-left: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 1rem;
+  }
+  .navbar-menu {
+    gap: 1rem;
+  }
+  .navbar-link {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+}
+
