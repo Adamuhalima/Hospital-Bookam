@@ -3,6 +3,7 @@ import './App.css';
 
 // Components
 import Navbar from './components/Navbar';
+import Slideshow from './components/Slideshow';
 import AdminLayout from './components/AdminLayout';
 import ProtectedRoute from './components/ProtectedRoute';
 import { AuthProvider } from './contexts/AuthContext';
@@ -45,9 +46,26 @@ function App() {
         <Route path="/" element={
           <>
             <Navbar />
-            <div style={{ padding: '20px' }}>
-              <h1>Hospital Hub</h1>
-              <p>Please <a href="/login">login</a> or <a href="/register">register</a> to access your role section.</p>
+            <div style={{ position: 'relative', width: '100vw', height: '100vh', overflow: 'hidden' }}>
+              <Slideshow />
+              <div style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '100vw',
+                height: '100vh',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                zIndex: 10,
+                background: 'rgba(0,0,0,0.32)'
+              }}>
+                <h1 style={{ fontSize: '2.5rem', marginBottom: '1.2rem', color: '#fff', textAlign: 'center', textShadow: '0 2px 12px #000' }}>Hospital Hub</h1>
+                <p style={{ fontSize: '1.2rem', marginTop: '1.5rem', textAlign: 'center', maxWidth: 500, color: '#f1f5f9', textShadow: '0 2px 8px #000' }}>
+                  Please <a href="/login" style={{ color: '#60a5fa', textDecoration: 'underline' }}>login</a> or <a href="/register" style={{ color: '#60a5fa', textDecoration: 'underline' }}>register</a> to access your role section.
+                </p>
+              </div>
             </div>
           </>
         } />
